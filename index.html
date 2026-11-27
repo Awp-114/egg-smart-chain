@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <meta name="description" content="蛋品智链助农共益产销一体化决策平台" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="蛋品智链" />
+    <title>蛋品智链 · 产销一体化</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <a class="auth-brand" href="./"><img src="./icon.svg" alt="" width="42" height="42"/><span>蛋品智链<small>助农共益 · 产销一体化</small></span></a>
+        <h1 id="auth-title">欢迎回来</h1>
+        <p class="auth-subtitle" id="auth-subtitle">登录账号，继续管理你的经营计划。</p>
+        <div class="auth-tabs" role="group" aria-label="账号操作"><button type="button" id="login-tab" aria-pressed="true">登录</button><button type="button" id="register-tab" aria-pressed="false">注册</button></div>
+        <form id="auth-form">
+          <label class="auth-field">邮箱<input id="auth-email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required maxlength="254"/></label>
+          <label class="auth-field">密码<span class="password-field"><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="至少 8 位密码"/><button type="button" id="toggle-password" aria-label="显示密码" aria-pressed="false">显示</button></span></label>
+          <label class="auth-field" id="confirm-field" hidden>确认密码<input id="auth-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码"/></label>
+          <label class="remember-row"><input id="remember-login" type="checkbox" checked/>记住登录状态，30 天内自动进入</label>
+          <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+          <button class="auth-submit" id="auth-submit" type="submit">登录</button>
+        </form>
+        <p class="auth-note">本地体验版 · 账号保存在当前浏览器<br/>邮箱用于账号名称，清除网站数据会移除账号。</p>
+      </div>
+    </section>
+    <div class="app-shell" id="workspace" hidden inert>
+      <aside class="sidebar">
+        <div class="brand-lockup">
+          <div class="brand-mark"><span>蛋</span></div>
+          <div>
+            <div class="brand-name">蛋品智链</div>
+            <div class="brand-caption">助农共益 · 决策中台</div>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <div class="workspace-avatar">研</div>
+          <div class="workspace-copy">
+            <span>沈阳试点项目</span>
+            <small>运营管理空间</small>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>总览</span><span class="nav-shortcut">1</span></button>
+          <button class="nav-item" data-view="decision"><span class="nav-icon">⌁</span><span>智能决策</span><span class="nav-shortcut">2</span></button>
+          <button class="nav-item" data-view="orders"><span class="nav-icon">□</span><span>订单与渠道</span><span class="nav-count">12</span></button>
+          <button class="nav-item" data-view="trust"><span class="nav-icon">◈</span><span>信任与溯源</span><span class="nav-shortcut">4</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" id="edit-profile" aria-label="编辑个人资料" title="个人资料"><span class="nav-icon">⚙</span><span>个人资料</span></button>
+          <button class="nav-item" id="logout-button" aria-label="退出登录" title="退出登录"><span class="nav-icon">↪</span><span>退出登录</span></button>
+          <div class="profile-card">
+            <div class="profile-avatar" data-user-avatar>我</div>
+            <div class="profile-copy"><strong id="sidebar-username">我的账号</strong><span id="sidebar-email">个人资料</span></div>
+            <span class="more">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>沈阳试点项目</span><span class="slash">/</span><strong id="page-title">总览</strong></div>
+          <div class="topbar-actions">
+            <div class="live-status"><span class="pulse-dot"></span> 数据同步中 <span id="sync-time">刚刚</span></div>
+            <button class="icon-button" id="notification-btn" aria-label="通知"><span>♢</span><i></i></button>
+            <button class="top-avatar" id="top-profile" data-user-avatar aria-label="编辑个人资料">我</button>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="view active-view" id="overview-view">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">2026.11.26 · 周四</p>
+                <h1 class="welcome-heading">欢迎，<span id="welcome-username">我的账号</span><span class="heading-dot">.</span></h1>
+                <p class="subtitle">这是今天的助农共益经营摘要。</p>
+              </div>
+              <button class="primary-button" id="run-overview"><span>↻</span> 更新分析</button>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-card hero-metric">
+                <div class="metric-top"><span class="metric-label">农户预期收益</span><span class="metric-badge positive">+8.4%</span></div>
+                <div class="metric-value">¥ 86,420<span class="metric-unit">.00</span></div>
+                <div class="sparkline-wrap"><svg viewBox="0 0 340 64" preserveAspectRatio="none" aria-label="收益趋势图"><path class="spark-fill" d="M0 54 C34 56, 44 44, 72 46 S112 26, 137 36 S177 26, 203 30 S235 12, 257 21 S289 8, 340 13 L340 64 L0 64 Z"/><path class="spark-line" d="M0 54 C34 56, 44 44, 72 46 S112 26, 137 36 S177 26, 203 30 S235 12, 257 21 S289 8, 340 13"/></svg></div>
+                <div class="metric-foot"><span>较上周</span><strong>¥ 6,710</strong><span class="muted">· 目标达成 74%</span></div>
+              </article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">本周已确认订单</span><span class="metric-icon blue">⌁</span></div><div class="metric-value small">2,486<span class="metric-unit">枚</span></div><div class="metric-foot"><span class="trend up">↗ 12.6%</span><span class="muted">较上周增长</span></div><div class="mini-progress"><i style="width:72%"></i></div><div class="progress-meta"><span>交付进度</span><strong>72%</strong></div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">综合损耗率</span><span class="metric-icon orange">⌁</span></div><div class="metric-value small">2.8<span class="metric-unit">%</span></div><div class="metric-foot"><span class="trend down">↘ 0.6%</span><span class="muted">较上周改善</span></div><div class="mini-progress orange"><i style="width:28%"></i></div><div class="progress-meta"><span>安全阈值 5%</span><strong>良好</strong></div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">活跃合作农户</span><span class="metric-icon green">♧</span></div><div class="metric-value small">18<span class="metric-unit">户</span></div><div class="metric-foot"><span class="trend up">↗ 2 户</span><span class="muted">本月新增</span></div><div class="avatar-stack"><span>杨</span><span>王</span><span>赵</span><span>+15</span></div></article>
+            </div>
+
+            <div class="section-grid overview-grid">
+              <article class="panel allocation-panel">
+                <div class="panel-header"><div><p class="eyebrow">模型输出 · 今日</p><h2>三类蛋品排产与渠道分配</h2></div><button class="text-button" data-go="decision">查看决策详情 <span>→</span></button></div>
+                <div class="allocation-chart">
+                  <div class="chart-y-labels"><span>1,000</span><span>750</span><span>500</span><span>250</span><span>0</span></div>
+                  <div class="bar-chart">
+                    <div class="chart-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="bar-group"><div class="bars"><span class="bar online" style="height:38%"></span><span class="bar offline" style="height:30%"></span></div><small>孕哺臻养蛋</small></div>
+                    <div class="bar-group"><div class="bars"><span class="bar online" style="height:62%"></span><span class="bar offline" style="height:42%"></span></div><small>体能补给蛋</small></div>
+                    <div class="bar-group"><div class="bars"><span class="bar online" style="height:47%"></span><span class="bar offline" style="height:35%"></span></div><small>银发养护蛋</small></div>
+                    <div class="bar-group total-group"><div class="bars"><span class="bar total" style="height:78%"></span></div><small>合计</small></div>
+                  </div>
+                </div>
+                <div class="chart-legend"><span><i class="legend-dot online"></i>线上小程序</span><span><i class="legend-dot offline"></i>线下场景</span><span class="legend-note">按保护价优先分配</span></div>
+              </article>
+
+              <article class="panel ai-panel">
+                <div class="ai-heading"><div class="ai-orb"><span>✦</span></div><div><p class="eyebrow">AI 助手 · 共益分析</p><h2>今天的运营建议</h2></div><span class="ai-live">LIVE</span></div>
+                <div class="ai-message"><p>结合过去 7 天的订单与损耗数据，建议将<strong>体能补给蛋</strong>本周排产比例上调 6%，当前跑团渠道的预订增长最为明显。</p><div class="ai-tags"><span>需求增长 +14%</span><span>预计增收 ¥2,140</span></div></div>
+                <div class="ai-message compact"><div class="message-icon">!</div><p>银发养护蛋在老年社区的周转速度低于均值，建议下调 3% 排产并优先安排周五配送。</p></div>
+                <button class="ai-action" id="open-ai">与 AI 助手对话 <span>⌘ ↵</span></button>
+              </article>
+            </div>
+
+            <div class="section-grid bottom-grid">
+              <article class="panel orders-panel"><div class="panel-header"><div><p class="eyebrow">需求回流 · 实时</p><h2>待处理订单</h2></div><span class="panel-count">12 笔</span></div><div class="order-list" id="overview-orders"></div><button class="panel-footer-button" data-go="orders">进入订单中心 <span>→</span></button></article>
+              <article class="panel scenario-panel"><div class="panel-header"><div><p class="eyebrow">鲁棒情景 · 置信度 92%</p><h2>风险监测</h2></div><span class="risk-pill">低风险</span></div><div class="risk-row"><div class="risk-icon blue">↗</div><div><strong>需求波动</strong><span>线上预订比预期高 8.2%</span></div><span class="risk-value positive">可控</span></div><div class="risk-row"><div class="risk-icon orange">◌</div><div><strong>流通损耗</strong><span>冷链温度稳定，预计 2.8%</span></div><span class="risk-value positive">良好</span></div><div class="risk-row"><div class="risk-icon green">♧</div><div><strong>产能余量</strong><span>本周仍可承接 620 枚</span></div><span class="risk-value">24%</span></div></article>
+            </div>
+          </section>
+
+          <section class="view" id="decision-view">
+            <div class="page-heading compact-heading"><div><p class="eyebrow">模型工作台 · 词典序-鲁棒随机规划</p><h1>智能决策<span class="heading-dot">.</span></h1><p class="subtitle">以农户收益为最高优先级，快速推演不同市场情景。</p></div><div class="heading-actions"><span class="saved-label">● 自动保存已开启</span><button class="secondary-button" id="open-ai-decision">✦ AI建议</button><button class="primary-button" id="run-model">▶ 运行模型</button></div></div>
+            <div class="decision-layout">
+              <div class="decision-left">
+                <article class="panel model-input-panel"><div class="panel-header"><div><p class="eyebrow">输入参数</p><h2>当前经营假设</h2></div><button class="reset-button" id="reset-model">恢复默认</button></div><div class="input-group"><div class="input-label"><span>市场需求波动</span><strong id="demand-value">+8%</strong></div><input type="range" min="-20" max="30" value="8" id="demand-range"/><div class="range-hints"><span>低迷 -20%</span><span>基准 0%</span><span>高峰 +30%</span></div></div><div class="input-group"><div class="input-label"><span>流通损耗率</span><strong id="loss-value">2.8%</strong></div><input type="range" min="1" max="8" step="0.1" value="2.8" id="loss-range"/><div class="range-hints"><span>最佳 1%</span><span>当前</span><span>预警 8%</span></div></div><div class="input-group split-inputs"><label><span>整体产能上限</span><div class="number-input"><input type="number" id="capacity-input" value="3200"/><em>枚/周</em></div></label><label><span>农户保护收购价</span><div class="number-input"><em>¥</em><input type="number" id="price-input" value="1.38" step="0.01"/><em>/枚</em></div></label></div></article>
+                <article class="panel cost-input-panel"><div class="panel-header"><div><p class="eyebrow">全局成本假设 · 每枚</p><h2>成本决策参数</h2></div><span class="cost-sync">自动带入模型</span></div><div class="cost-input-grid"><label><span>饲料成本</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="feed" type="number" value="0.42" step="0.01"/><em>/枚</em></div></label><label><span>品控监测</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="quality" type="number" value="0.08" step="0.01"/><em>/枚</em></div></label><label><span>包装成本</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="packaging" type="number" value="0.12" step="0.01"/><em>/枚</em></div></label><label><span>线上物流</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="online" type="number" value="0.16" step="0.01"/><em>/枚</em></div></label><label><span>线下配送</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="offline" type="number" value="0.14" step="0.01"/><em>/枚</em></div></label><label><span>损耗成本</span><div class="number-input"><em>¥</em><input class="cost-input" data-cost="waste" type="number" value="0.11" step="0.01"/><em>/枚</em></div></label></div><div class="cost-input-foot"><span>当前单位成本</span><strong id="unit-cost-preview">¥ 1.03 / 枚</strong><span class="cost-foot-note" id="cost-change-preview">与基准持平</span></div></article>
+                <article class="panel priority-panel"><div class="panel-header"><div><p class="eyebrow">Lexicographic Objective</p><h2>三层目标优先级</h2></div><span class="lock-label">⌁ 已锁定</span></div><div class="priority-step active"><span class="step-number">01</span><div><strong>最大化农户期望收益</strong><p>在随机场景集合下优先保障合作农户收益</p></div><span class="priority-tag">最高</span></div><div class="priority-step"><span class="step-number">02</span><div><strong>最小化全链路运营成本</strong><p>在收益最优解集合中压缩饲料、品控与物流成本</p></div><span class="priority-tag second">其次</span></div><div class="priority-step"><span class="step-number">03</span><div><strong>专项迭代微利上限管控</strong><p>微利≤ ¥ 0.18 / 枚，亏损情景由合作研究所承担</p></div><span class="priority-tag third">兜底</span></div></article>
+              </div>
+              <div class="decision-right">
+                <article class="panel result-panel"><div class="panel-header"><div><p class="eyebrow">优化结果 · <span id="scenario-time">刚刚运行</span></p><h2>推荐方案</h2></div><span class="result-status"><i></i> 可执行</span></div><div class="result-kpis"><div><span>农户预期收益</span><strong id="result-income">¥ 86,420</strong><small id="result-income-change">+8.4% 较基准</small></div><div><span>综合运营成本</span><strong id="result-cost">¥ 3,070</strong><small id="result-cost-change">基准持平</small></div><div><span>需求满足率</span><strong id="result-fill">96.8%</strong><small>鲁棒性 92%</small></div></div><div class="result-chart-wrap"><div class="result-chart-label"><span>三类蛋品建议排产</span><span class="chart-total" id="result-total">2,980 枚 / 周</span></div><div class="stacked-track"><i class="stacked-a" id="stack-a" style="width:34%"></i><i class="stacked-b" id="stack-b" style="width:40%"></i><i class="stacked-c" id="stack-c" style="width:26%"></i></div><div class="stacked-legend"><span><i class="legend-dot pink"></i>孕哺臻养蛋 <b id="result-a">1,013</b></span><span><i class="legend-dot purple"></i>体能补给蛋 <b id="result-b">1,192</b></span><span><i class="legend-dot yellow"></i>银发养护蛋 <b id="result-c">775</b></span></div></div><div class="channel-split"><div class="channel-item"><span class="channel-icon">⌁</span><div><strong>线上小程序</strong><small>1,566 枚 · 52.6%</small></div><span class="channel-bar"><i style="width:53%"></i></span></div><div class="channel-item"><span class="channel-icon offline">⌂</span><div><strong>线下合作场景</strong><small>1,414 枚 · 47.4%</small></div><span class="channel-bar green"><i style="width:47%"></i></span></div></div></article>
+                <article class="panel cost-analysis-panel"><div class="panel-header"><div><p class="eyebrow">Cost Structure · 本次方案</p><h2>全链路成本拆解</h2></div><span class="cost-total-label" id="weekly-cost-label">¥ 3,070 / 周</span></div><div class="cost-bars"><div class="cost-bar-row"><span>饲料</span><div><i id="bar-feed" style="width:40.8%"></i></div><strong id="value-feed">¥ 1,252</strong></div><div class="cost-bar-row"><span>品控监测</span><div><i id="bar-quality" style="width:7.8%"></i></div><strong id="value-quality">¥ 238</strong></div><div class="cost-bar-row"><span>包装</span><div><i id="bar-packaging" style="width:11.7%"></i></div><strong id="value-packaging">¥ 358</strong></div><div class="cost-bar-row"><span>线上物流</span><div><i id="bar-online" style="width:15.5%"></i></div><strong id="value-online">¥ 477</strong></div><div class="cost-bar-row"><span>线下配送</span><div><i id="bar-offline" style="width:13.6%"></i></div><strong id="value-offline">¥ 417</strong></div><div class="cost-bar-row"><span>损耗成本</span><div><i id="bar-waste" style="width:10.7%"></i></div><strong id="value-waste">¥ 328</strong></div></div><div class="cost-analysis-foot"><span>最大成本项 · 饲料占比 <strong id="feed-share">40.8%</strong></span><span id="cost-variance">与基准持平</span></div></article>
+                <article class="panel sensitivity-panel"><div class="panel-header"><div><p class="eyebrow">Scenario Analysis</p><h2>情景敏感性</h2></div><button class="small-select">本周预测⌄</button></div><div class="sensitivity-chart"><div class="s-grid"><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 560 150" preserveAspectRatio="none"><path class="area-blue" d="M0 105 C45 98, 75 110, 115 94 S174 70, 216 83 S268 46, 313 58 S365 46, 408 62 S465 25, 560 34 L560 150 L0 150 Z"/><path class="line-blue" d="M0 105 C45 98, 75 110, 115 94 S174 70, 216 83 S268 46, 313 58 S365 46, 408 62 S465 25, 560 34"/><path class="line-orange" d="M0 120 C53 117, 78 126, 120 111 S176 101, 216 106 S272 81, 313 91 S366 84, 412 92 S467 68, 560 79"/></svg></div><div class="sensitivity-legend"><span><i class="legend-dot blue"></i>农户收益</span><span><i class="legend-dot orange"></i>运营成本</span><small>低迷 <span>基准</span> 高峰</small></div></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="orders-view"><div class="page-heading compact-heading"><div><p class="eyebrow">Demand Hub · 数据回流</p><h1>订单与渠道<span class="heading-dot">.</span></h1><p class="subtitle">统一查看线上需求与三大线下场景的履约进度。</p></div><button class="primary-button" id="export-orders">⇩ 导出数据</button></div><div class="order-summary"><div class="summary-chip"><span class="chip-icon blue">⌁</span><div><small>待分配</small><strong>12 笔</strong></div></div><div class="summary-chip"><span class="chip-icon green">✓</span><div><small>今日已履约</small><strong>38 笔</strong></div></div><div class="summary-chip"><span class="chip-icon orange">◌</span><div><small>需要关注</small><strong>3 笔</strong></div></div><div class="summary-chip wide"><div class="channel-summary"><span class="channel-bar"><i style="width:56%"></i></span><small>线上 56%</small></div><div class="channel-summary"><span class="channel-bar green"><i style="width:44%"></i></span><small>线下 44%</small></div></div></div><article class="panel full-table-panel"><div class="table-toolbar"><div class="tab-group"><button class="tab active">全部订单 <b>50</b></button><button class="tab">待分配 <b>12</b></button><button class="tab">履约中 <b>24</b></button><button class="tab">已完成 <b>14</b></button></div><div class="table-actions"><button class="filter-button">筛选 <span>⌄</span></button><button class="filter-button">按时间排序 <span>⌄</span></button></div></div><div class="order-table"><div class="table-row table-head"><span>订单与渠道</span><span>产品组合</span><span>数量</span><span>状态</span><span>预计交付</span><span></span></div><div id="orders-table-body"></div></div></article></section>
+
+          <section class="view" id="trust-view"><div class="page-heading compact-heading"><div><p class="eyebrow">Trust Layer · 双重信任信号</p><h1>信任与溯源<span class="heading-dot">.</span></h1><p class="subtitle">把科研资质、批次检测与农户故事放到每一枚蛋的背后。</p></div><button class="primary-button" id="scan-batch">⌁ 扫描批次</button></div><div class="trust-hero"><div class="trust-hero-copy"><span class="verified-pill">✓ 双重信任已启用</span><h2>从研究所到农户，<br/><em>每一步都可以被验证。</em></h2><p>首屏展示研究所资质、饲喂配方与批次检测报告，辅助展示合作农户溯源信息。数据会同步回流到智能决策工作台。</p><div class="trust-stats"><div><strong>100%</strong><span>批次可溯源</span></div><div><strong>3</strong><span>项科研检测</span></div><div><strong>18</strong><span>户合作农户</span></div></div></div><div class="trust-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core"><span>蛋</span><small>可信供应链</small></div><div class="orbit-node node-top">研究所资质</div><div class="orbit-node node-right">批次检测</div><div class="orbit-node node-bottom">农户溯源</div></div></div><div class="trust-grid"><article class="panel credential-panel"><div class="panel-header"><div><p class="eyebrow">Research Institute</p><h2>科研资质与配方</h2></div><span class="verified-dot">✓ 已认证</span></div><div class="credential-card"><div class="institute-logo">沈农<br/><small>SHENYANG AGRI</small></div><div><strong>沈阳市农业科学院<br/>畜牧兽医研究所</strong><span>合作资质 · 2026.11 更新</span></div><span class="arrow">↗</span></div><div class="recipe-row"><span class="recipe-color pink"></span><div><strong>孕哺臻养蛋</strong><span>叶酸 · DHA · 铁</span></div><span>配方公示 ↗</span></div><div class="recipe-row"><span class="recipe-color purple"></span><div><strong>体能补给蛋</strong><span>高蛋白 · 维D · B族</span></div><span>配方公示 ↗</span></div><div class="recipe-row"><span class="recipe-color yellow"></span><div><strong>银发养护蛋</strong><span>有机硒 · 卵磷脂 · 低脂</span></div><span>配方公示 ↗</span></div></article><article class="panel batch-panel"><div class="panel-header"><div><p class="eyebrow">Batch Traceability</p><h2>最新批次溯源</h2></div><button class="text-button" id="trace-more">查看全部 <span>→</span></button></div><div class="batch-header"><span>批次编号</span><strong>SY-261126-07</strong><span class="batch-state">流转中</span></div><div class="trace-line"><div class="trace-point done">✓</div><div><strong>标准化养殖</strong><span>合作农户 · 王大勇 · 辽宁沈阳</span></div><time>11.24</time></div><div class="trace-line"><div class="trace-point done">✓</div><div><strong>研究所质检</strong><span>蛋品分级 · 3 项指标已达标</span></div><time>11.25</time></div><div class="trace-line"><div class="trace-point current">●</div><div><strong>冷链配送中</strong><span>沈阳 · 配送至 3 个合作场景</span></div><time>今天</time></div></article></div></section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toast-message">操作已完成</span></div>
+    <div class="ai-drawer" id="ai-drawer"><div class="drawer-backdrop" id="drawer-backdrop"></div><aside class="drawer-panel"><div class="drawer-head"><div class="ai-heading"><div class="ai-orb"><span>✦</span></div><div><p class="eyebrow">AI 助手 · 实时分析</p><h2>共益运营顾问</h2></div></div><button class="close-button" id="close-ai">×</button></div><div class="drawer-body" id="ai-thread"><div class="chat-bubble assistant">你好，我会结合订单、产能、损耗和保护价，帮你把每一次调整都变成可解释的经营动作。你可以问我“本周该优先补哪一款蛋？”</div><div class="chat-suggestion"><button>本周该优先补哪一款蛋？</button><button>如果损耗率升到 5% 会怎样？</button></div></div><form class="chat-form" id="ai-form"><input id="ai-input" placeholder="问问你的共益运营顾问…" autocomplete="off"/><button type="submit">↑</button></form></aside></div>
+
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+      <form id="profile-form" class="profile-form">
+        <div class="profile-dialog-head"><div><h2 id="profile-title">个人资料</h2><p id="profile-description">让团队更容易认识你。</p></div><button type="button" id="close-profile" class="close-button" aria-label="关闭个人资料">×</button></div>
+        <label class="auth-field">邮箱<input id="profile-email" type="email" readonly autocomplete="email"/></label>
+        <label class="auth-field">用户名<input id="profile-username" required maxlength="30" autocomplete="nickname" placeholder="输入你希望展示的称呼"/></label>
+        <label class="auth-field">联系电话 <span class="optional-label">选填</span><input id="profile-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="手机或固定电话"/></label>
+        <p class="form-message" id="profile-message" role="status" aria-live="polite"></p>
+        <button class="auth-submit" id="profile-submit" type="submit">保存资料</button>
+      </form>
+    </dialog>
+    <script src="./app.js"></script>
+    <script src="./accounts.js"></script>
+    <script src="./auth.js"></script>
+  </body>
+</html>

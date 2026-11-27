@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>账号回归检查</title>
+<body><pre id="result">RUNNING</pre><iframe id="app" src="../index.html" width="390" height="844"></iframe>
+<script src="../accounts.js"></script>
+<script>
+const output = document.querySelector('#result');
+const checks = [];
+function assert(condition, name) {
+  if (!condition) throw new Error(name);
+  checks.push(name);
+}
+function memoryStorage() {
+  const values = new Map();
+  return {getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value), removeItem: (key) => values.delete(key)};
+}
+async function rejects(action, name) {
+  let failed = false;
+  try { await action(); } catch (error) { failed = true; }
+  assert(failed, name);
+}
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function waitFor(condition) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    if (condition()) return;
+    await delay(100);
+  }
+  throw new Error('等待界面状态超时');
+}
+(async () => {
+  const persistent = memoryStorage();
+  const temporary = memoryStorage();
+  const accounts = new LocalAccounts(persistent, temporary);
+  const email = 'manager@example.com';
+  const password = 'Example-pass-2026';
+  assert(accounts.currentUser() === null, '初始状态需登录');
+  await rejects(() => accounts.register('invalid', password), '拒绝无效邮箱');
+  await rejects(() => accounts.register(email, 'short'), '拒绝过短密码');
+  const user = await accounts.register(' Manager@Example.com ', password);
+  assert(user.email === email, '邮箱统一格式');
+  assert(!persistent.getItem(accounts.usersKey).includes(password), '存储中无密码原文');
+  await rejects(() => accounts.register(email, password), '拒绝重复注册');
+  await rejects(() => accounts.login(email, 'wrong-password'), '拒绝错误密码');
+  assert((await accounts.login(email, password)).id === user.id, '密码登录成功');
+  accounts.startSession(user, true);
+  assert(new LocalAccounts(persistent, memoryStorage()).currentUser().id === user.id, '记住登录后重开自动恢复');
+  const profile = accounts.saveProfile('运营经理', '+86 13800138000');
+  assert(profile.username === '运营经理' && profile.phone === '+86 13800138000', '资料保存并恢复');
+  await rejects(() => accounts.saveProfile(' ', ''), '拒绝空白用户名');
+  await rejects(() => accounts.saveProfile('经理', 'abc'), '拒绝无效联系电话');
+  accounts.logout();
+  assert(accounts.currentUser() === null && persistent.getItem(accounts.sessionKey) === null, '退出清除自动登录');
+  accounts.startSession(user, false);
+  assert(accounts.currentUser().id === user.id, '当前标签页临时会话');
+  assert(new LocalAccounts(persistent, memoryStorage()).currentUser() === null, '临时会话随标签页结束');
+  accounts.startSession(user, true);
+  persistent.setItem(accounts.sessionKey, JSON.stringify({userId:user.id, expiresAt:Date.now()-1}));
+  assert(accounts.currentUser() === null, '过期会话重新登录');
+
+  const frame = document.querySelector('#app');
+  await waitFor(() => frame.contentDocument?.querySelector('#auth-submit'));
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const keys = ['egg-accounts-v1', 'egg-session-v1'];
+  const snapshots = keys.map((key) => [key, win.localStorage.getItem(key), win.sessionStorage.getItem(key)]);
+  try {
+    keys.forEach((key) => { win.localStorage.removeItem(key); win.sessionStorage.removeItem(key); });
+    frame.src = '../index.html?test=register';
+    await delay(300);
+    await waitFor(() => frame.contentDocument.querySelector('#register-tab'));
+    let page = frame.contentDocument;
+    assert(page.querySelector('#workspace').hidden, '未登录工作台隐藏');
+    page.querySelector('#register-tab').click();
+    page.querySelector('#auth-email').value = 'test@example.com';
+    page.querySelector('#auth-password').value = password;
+    page.querySelector('#auth-confirm').value = 'mismatch';
+    page.querySelector('#auth-form').requestSubmit();
+    assert(page.querySelector('#auth-message').textContent.includes('不一致'), '界面显示确认密码错误');
+    page.querySelector('#auth-confirm').value = password;
+    page.querySelector('#auth-form').requestSubmit();
+    await waitFor(() => page.querySelector('#profile-dialog').open);
+    page.querySelector('#profile-username').value = '测试管理员';
+    page.querySelector('#profile-phone').value = '13800138000';
+    page.querySelector('#profile-form').requestSubmit();
+    assert(page.querySelector('#welcome-username').textContent === '测试管理员', '首页欢迎使用已填用户名');
+    assert(!page.querySelector('#profile-dialog').open, '保存资料关闭弹窗');
+    page.querySelector('#top-profile').click();
+    assert(page.querySelector('#profile-phone').value === '13800138000', '再次编辑回填联系电话');
+    page.querySelector('#profile-username').value = '<b>新用户名</b>';
+    page.querySelector('#profile-form').requestSubmit();
+    assert(page.querySelector('#welcome-username').textContent === '<b>新用户名</b>' && !page.querySelector('#welcome-username b'), '用户名以文本安全显示');
+    frame.src = '../index.html?test=restore';
+    await delay(300);
+    await waitFor(() => !frame.contentDocument.querySelector('#workspace').hidden);
+    page = frame.contentDocument;
+    assert(page.querySelector('#welcome-username').textContent === '<b>新用户名</b>', '刷新页面自动进入并恢复用户名');
+    page.querySelector('#logout-button').click();
+    assert(page.querySelector('#workspace').hidden && !page.querySelector('#auth-screen').hidden, '退出回到登录页');
+    page.querySelector('#auth-email').value = 'test@example.com';
+    page.querySelector('#auth-password').value = 'wrong-password';
+    page.querySelector('#auth-form').requestSubmit();
+    await waitFor(() => page.querySelector('#auth-message').textContent.length > 0);
+    assert(page.querySelector('#workspace').hidden, '错误密码无法进入');
+  } finally {
+    snapshots.forEach(([key, saved, temporarySaved]) => {
+      if (saved === null) win.localStorage.removeItem(key); else win.localStorage.setItem(key, saved);
+      if (temporarySaved === null) win.sessionStorage.removeItem(key); else win.sessionStorage.setItem(key, temporarySaved);
+    });
+  }
+  output.textContent = 'PASS ' + checks.length + '\n' + checks.join('\n');
+})().catch((error) => { output.textContent = 'FAIL ' + error.message + '\n' + checks.join('\n'); });
+</script></body></html>
